@@ -10,6 +10,14 @@ export const profile = {
   last: 'Tandel',
   email: 'tandelvansh0511@gmail.com',
   city: 'Ahmedabad, India',
+  role: 'full-stack and AI engineer',
+  lookingFor: 'internships and full-time roles in software development, AI and DevOps',
+  education: {
+    degree: 'B.Tech in Computer Science and Engineering',
+    school: 'Nirma University',
+    years: 'August 2023 to May 2027',
+    cgpa: '8.35',
+  },
   portrait: '/images/vansh-portrait.webp',
 }
 
@@ -18,6 +26,15 @@ export const socials = {
   linkedin: 'https://www.linkedin.com/in/vansh-tandel-78710928a/',
   leetcode: 'https://leetcode.com/u/vansh2119',
   resume: '/resume.pdf',
+}
+
+/* Used by Chiku, the site assistant */
+export const skills = {
+  Languages: ['C++', 'JavaScript', 'Python', 'Java', 'SQL', 'Shell', 'HTML', 'CSS'],
+  Frameworks: ['React', 'Node.js', 'Express', 'FastAPI', 'Socket.IO', 'MongoDB'],
+  'AI and agents': ['Gemini', 'Agno', 'NLP', 'Machine Learning'],
+  Tools: ['Git', 'GitHub', 'Docker', 'Linux', 'Postman', 'VS Code'],
+  Foundations: ['Data Structures', 'Algorithms', 'Operating Systems', 'OOP'],
 }
 
 export const proof = [

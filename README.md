@@ -12,6 +12,8 @@ npm run build     # production build in dist/
 
 ## Editing
 
+- **Chiku (the chat assistant):** answers come from `frontend/src/data/portfolio.js`; the matching rules are in `frontend/src/lib/chiku.js`. No API or key. Run `npm test` after changing the rules.
+
 - **Text, projects and links:** `frontend/src/data/portfolio.js`. Each entry in `projects` gets its own page at `/work/<slug>`.
 - **Portrait and screenshots:** `frontend/public/images/`
 - **Résumé:** replace `frontend/public/resume.pdf`

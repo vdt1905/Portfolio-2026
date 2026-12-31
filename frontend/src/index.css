@@ -74,7 +74,7 @@ a:hover > .round-arrow { background: var(--cream); color: #090909; transform: ro
 .nav-links > a:hover { color: var(--accent); }
 .nav-contact { display: flex; align-items: center; gap: 24px; padding: 9px 17px; border: 1px solid #89898980; border-radius: 10px; background: #272727a6; }
 .menu-toggle { display: none; align-items: center; gap: 10px; font-size: 12px; }
-.motion-toggle { position: fixed; z-index: 25; right: 22px; bottom: 20px; display: flex; align-items: center; gap: 10px; padding: 9px 13px; border: 1px solid #89898966; border-radius: 4px; background: #151515ed; font-size: 9px; }
+.motion-toggle { position: fixed; z-index: 25; right: 96px; bottom: 32px; display: flex; align-items: center; gap: 10px; padding: 9px 13px; border: 1px solid #89898966; border-radius: 4px; background: #151515ed; font-size: 9px; }
 .motion-toggle:hover { color: var(--accent); }
 
 /* hero */
@@ -274,14 +274,14 @@ a:hover > .round-arrow { background: var(--cream); color: #090909; transform: ro
 .copy-email { display: flex; align-items: center; gap: 12px; margin-top: 30px; font-size: 14px; }
 .copy-email:hover { color: var(--accent); }
 .contact-inner > p { margin-top: 8px; color: var(--muted); font-size: 14px; }
-.footer { padding: 0 var(--gutter) 26px; background: var(--bg); position: relative; }
+.footer { padding: 0 var(--gutter) 30px; background: var(--bg); position: relative; }
 .footer-main { display: flex; align-items: center; gap: 40px; padding: 36px 0; border-block: 1px solid var(--line); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-left: auto; font-size: 13px; }
 .footer-links a { display: flex; align-items: center; gap: 7px; }
 .footer-links a:hover { color: var(--accent); }
 .to-top { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #89898980; border-radius: 50%; }
 .to-top:hover { background: var(--cream); color: #111111; }
-.footer-bottom { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; padding: 20px 170px 0 0; color: #8d8d8d; font-size: 9px; }
+.footer-bottom { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; padding: 20px 220px 0 0; color: #8d8d8d; font-size: 9px; }
 
 /* case studies */
 .case-head { padding-top: 150px; }
@@ -351,7 +351,7 @@ a:hover > .round-arrow { background: var(--cream); color: #090909; transform: ro
   .case-links { margin-top: 28px; }
   .footer-main { flex-wrap: wrap; justify-content: space-between; }
   .footer-links { order: 3; width: 100%; margin: 0; }
-  .footer-bottom { grid-template-columns: 1fr; padding: 20px 150px 0 0; gap: 4px; }
+  .footer-bottom { grid-template-columns: 1fr; padding: 20px 0 70px; gap: 4px; }
 }
 @media (max-width: 600px) {
   .hero-bottom { grid-template-columns: 1fr auto; padding: 26px 0 70px; font-size: 9px; }
@@ -367,3 +367,43 @@ a:hover > .round-arrow { background: var(--cream); color: #090909; transform: ro
   .case-links { flex-wrap: wrap; }
 }
 .case-head .project-art img { filter: none; }
+
+/* Chiku, the site assistant */
+.chiku-button { position: fixed; z-index: 35; right: 20px; bottom: 18px; width: 62px; height: 62px; display: grid; place-items: center; border: 1px solid #ffffff40; border-radius: 50%; background: #1b1b1b; box-shadow: 0 8px 30px #000a; transition: transform .35s var(--ease), background .25s; }
+.chiku-button:hover { transform: translateY(-4px); background: #2a2a2a; }
+.chiku-face { width: 42px; height: 42px; }
+.chiku-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.chiku-panel { position: fixed; z-index: 34; right: 20px; bottom: 94px; width: 390px; height: min(600px, calc(100dvh - 120px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #ffffff2e; border-radius: 18px; background: #0d0d0d; box-shadow: 0 24px 70px #000c; animation: chiku-in .4s var(--ease); }
+@keyframes chiku-in { from { opacity: 0; transform: translateY(20px) scale(.97); } }
+.chiku-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #ffffff1f; background: #161616; }
+.chiku-head h2 { font-size: 25px; line-height: 1; }
+.chiku-head p { color: var(--muted); font-size: 12px; line-height: 1.4; }
+.chiku-head button { margin-left: auto; padding: 8px; }
+.chiku-head button:hover { color: var(--accent); }
+.chiku-log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.6; scrollbar-width: thin; scrollbar-color: #444 transparent; }
+.chiku-msg { max-width: 90%; padding: 11px 15px; border-radius: 4px 16px 16px; background: #1c1c1c; overflow-wrap: anywhere; }
+.chiku-msg.is-user { align-self: flex-end; border-radius: 16px 16px 4px; background: #e2e2e2; color: #111; }
+.chiku-msg ul { margin-top: 8px; display: grid; gap: 6px; }
+.chiku-msg li { padding-left: 13px; border-left: 1px solid #666; color: #cfcfcf; }
+.chiku-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.chiku-links a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid #ffffff3d; border-radius: 20px; font-size: 12.5px; transition: background .2s, color .2s; }
+.chiku-links a:hover { background: #e2e2e2; color: #111; }
+.chiku-typing { display: flex; gap: 5px; }
+.chiku-typing i { width: 6px; height: 6px; border-radius: 50%; background: #aaa; animation: pulse 1s infinite; }
+.chiku-typing i:nth-child(2) { animation-delay: .15s; }
+.chiku-typing i:nth-child(3) { animation-delay: .3s; }
+.chiku-ideas { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 16px 12px; }
+.chiku-ideas button { padding: 6px 12px; border: 1px dashed #ffffff40; border-radius: 20px; color: #c9c9c9; font-size: 12.5px; line-height: 1.4; }
+.chiku-ideas button:hover { border-color: var(--ink); color: var(--ink); }
+.chiku-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #ffffff1f; }
+.chiku-form input { flex: 1; min-width: 0; padding: 11px 15px; border: 1px solid #ffffff2e; border-radius: 24px; background: #171717; color: var(--ink); font: 16px var(--sans); }
+.chiku-form input:focus-visible { outline: 1px solid #bdbdbd; outline-offset: 0; }
+.chiku-form input::placeholder { color: #8f8f8f; font-size: 14px; }
+.chiku-form button { flex-shrink: 0; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #e2e2e2; color: #111; }
+.chiku-form button:disabled { opacity: .35; cursor: default; }
+@media (max-width: 600px) {
+  .chiku-panel { right: 10px; left: 10px; bottom: 88px; width: auto; height: min(600px, calc(100dvh - 104px)); }
+  .chiku-button { right: 14px; bottom: 14px; width: 58px; height: 58px; }
+  .motion-toggle { right: 84px; bottom: 26px; }
+}

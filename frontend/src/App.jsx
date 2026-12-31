@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import Chiku from './components/Chiku'
 import { Footer, MotionToggle, Navigation } from './components/Chrome'
 import { projects } from './data/portfolio'
 import { MotionContext, useMotionState, useRoute } from './lib/hooks'
@@ -24,6 +25,7 @@ export default function App() {
       <main id="main" key={path}>{home ? <Home /> : slug ? <CaseStudy slug={slug} /> : <NotFound />}</main>
       <Footer />
       <MotionToggle />
+      <Chiku />
     </MotionContext.Provider>
   )
 }
