@@ -1,51 +1,27 @@
-import { Suspense, lazy } from "react";
-import { AnimatePresence } from "framer-motion";
-import { useStore } from "./store/useStore";
-import BootSequence from "./components/BootSequence";
-import Cursor from "./components/Cursor";
-import HUD from "./components/HUD";
-import ZoneRouter from "./components/ZoneRouter";
-import EasterEggs from "./components/EasterEggs";
-
-// The 3D world is heavy — load it lazily behind the boot screen.
-const Experience = lazy(() => import("./three/Experience"));
-// The immersive project showcase is heavy too — lazy-load on demand.
-const ProjectExperience = lazy(() => import("./components/project/ProjectExperience"));
+import { useEffect } from 'react'
+import { Footer, MotionToggle, Navigation } from './components/Chrome'
+import { projects } from './data/portfolio'
+import { MotionContext, useMotionState, useRoute } from './lib/hooks'
+import CaseStudy, { NotFound } from './pages/CaseStudy'
+import Home from './pages/Home'
 
 export default function App() {
-  const booted = useStore((s) => s.booted);
-  const activeProject = useStore((s) => s.activeProject);
+  const motion = useMotionState()
+  const path = useRoute()
+  const home = path === '/'
+  const slug = path.match(/^\/work\/([^/]+)\/?$/)?.[1]
+  const project = projects.find((p) => p.slug === slug)
+
+  useEffect(() => {
+    document.title = project ? `${project.name} | Vansh Tandel` : 'Vansh Tandel | Full-Stack & AI Engineer'
+  }, [project])
 
   return (
-    <>
-      {/* ambient CSS backdrop (mouse-follow glow + grid) */}
-      <div className="ambient-field" />
-      <div className="grid-overlay" />
-
-      {/* persistent 3D world */}
-      <Suspense fallback={null}>
-        <Experience />
-      </Suspense>
-
-      {/* boot -> workspace */}
-      {!booted && <BootSequence />}
-
-      {/* UI layer */}
-      <HUD />
-      <ZoneRouter />
-
-      {/* immersive project case-study takeover */}
-      <AnimatePresence>
-        {activeProject && (
-          <Suspense fallback={null}>
-            <ProjectExperience />
-          </Suspense>
-        )}
-      </AnimatePresence>
-
-      {/* fun */}
-      <EasterEggs />
-      <Cursor />
-    </>
-  );
+    <MotionContext.Provider value={motion}>
+      <Navigation home={home} />
+      <main id="main" key={path}>{home ? <Home /> : slug ? <CaseStudy slug={slug} /> : <NotFound />}</main>
+      <Footer />
+      <MotionToggle />
+    </MotionContext.Provider>
+  )
 }

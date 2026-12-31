@@ -1,288 +1,208 @@
 /**
- * ============================================================
- *  PORTFOLIO CONTENT  —  single source of truth
- * ------------------------------------------------------------
- *  Everything the site displays lives here.
- *  Populated with Vansh Tandel's real details.
- *  ✏️ = double-check / update (e.g. LeetCode handle, repo links).
- * ============================================================
+ * PORTFOLIO CONTENT: the single source of truth.
+ * Edit this file to change what the site says; components only handle layout.
  */
 
+const GH = 'https://github.com/vdt1905'
+
 export const profile = {
-  name: "Vansh Tandel",
-  handle: "vansh.dev",
-  role: "Software Development Engineer",
-  subRole: "DevOps & Full Stack",
-  tagline: "I don't just build software. I build products.",
-  location: "Ahmedabad, India",
-  email: "tandelvansh0511@gmail.com",
-  phone: "+91 8140531884",
-  availability: "Open to SDE / DevOps internships & roles",
-  education: {
-    degree: "B.Tech, Computer Science & Engineering",
-    school: "Nirma University",
-    year: "2023 – 2027",
-    cgpa: "8.35",
-  },
-  mission:
-    "To build resilient, human-centered systems where great engineering is invisible — it just works.",
-};
+  first: 'Vansh',
+  last: 'Tandel',
+  email: 'tandelvansh0511@gmail.com',
+  city: 'Ahmedabad, India',
+  portrait: '/images/vansh-portrait.webp',
+}
 
 export const socials = {
-  github: "https://github.com/vdt1905", // ✏️ confirm handle
-  linkedin: "https://www.linkedin.com/in/vansh-tandel-78710928a/", // ✏️ confirm handle
-  leetcode: "https://leetcode.com/u/vansh2119", // ✏️ confirm / update
-  resume: "/resume.pdf", // ✏️ drop your PDF in /public as resume.pdf
-  calendar: "https://cal.com/", // ✏️ optional booking link
-};
+  github: GH,
+  linkedin: 'https://www.linkedin.com/in/vansh-tandel-78710928a/',
+  leetcode: 'https://leetcode.com/u/vansh2119',
+  resume: '/resume.pdf',
+}
 
-/* Core operating principles shown in the About zone */
-export const principles = [
-  { title: "Build Products", desc: "Ship things people actually use, not demos." },
-  { title: "Automate Everything", desc: "If I do it twice, a pipeline does it next." },
-  { title: "Learn Continuously", desc: "Every project ends knowing more than it began." },
-  { title: "Think in Systems", desc: "Trace the data, the failure modes, the blast radius." },
-  { title: "Solve Real Problems", desc: "Impact over novelty. Outcomes over output." },
-];
+export const proof = [
+  { value: '4', mark: '×', text: 'hackathon finishes, from Top 25 to Runner-Up' },
+  { value: '6', mark: '', text: 'agents working in sequence inside DocLing AI' },
+  { value: '8.35', mark: '', text: 'CGPA in Computer Science at Nirma University' },
+]
 
-/* Animated journey timeline */
-export const timeline = [
-  { year: "2023", title: "Nirma University", desc: "Began B.Tech CSE. First lines of code, first all-nighters." },
-  { year: "2024", title: "Full Stack", desc: "Went deep on the MERN stack — end-to-end ownership." },
-  { year: "2025", title: "Hackathons + AI", desc: "3rd at HackNUthon 6.0. Started building agentic AI systems." },
-  { year: "2026", title: "Multi-Agent AI", desc: "DocLing & FinAgent — LLM pipelines, Runner-Up & Top-25 finishes." },
-  { year: "2027", title: "Graduation → SDE", desc: "Graduating May 2027, shipping production software." },
-  { year: "Next", title: "Future Goals", desc: "Scale systems for millions. Mentor. Build a company." },
-];
+/* `shape` picks the dot pattern: wave | orbit | ripple */
+export const disciplines = [
+  {
+    name: 'Build', shape: 'wave', label: 'FOUNDATION',
+    title: 'Get the groundwork right.',
+    text: 'React on the front, Node and MongoDB behind it, and a clean API contract holding the two together.',
+    link: { href: '/work/innomate', text: 'See it in InnoMate' },
+  },
+  {
+    name: 'Reason', shape: 'orbit', label: 'AGENTS',
+    title: 'Give every agent one job.',
+    text: 'LLM systems split into small, checkable roles, with plain code wherever plain code is enough.',
+    link: { href: '/work/docling-ai', text: 'See it in DocLing AI' },
+  },
+  {
+    name: 'Ship', shape: 'ripple', label: 'SIGNAL',
+    title: 'Put it in front of someone.',
+    text: 'A deadline, a demo, a judge, a user. Software gets honest once it leaves my laptop.',
+    link: { href: '/work/powermitra', text: 'See it in PowerMitra' },
+  },
+]
 
-/* ---------------- PROJECT MUSEUM ---------------- */
 export const projects = [
   {
-    id: "shushrutai",
-    name: "ShushrutAI",
-    tag: "Agentic Healthcare AI",
-    accent: "#00e5ff",
-    summary:
-      "An AI-native dermatology platform: a multi-agent pipeline that analyzes skin lesions and automates clinical reporting for practitioners.",
-    architecture: ["Patient", "Multi-Agent Pipeline", "Gemini 2.0", "Lesion Analysis", "Practitioner Dashboard", "Clinical Report"],
-    tech: ["React", "Express", "FastAPI", "Gemini 2.0", "Firebase", "Python"],
+    slug: 'shushrutai',
+    name: 'ShushrutAI',
+    kind: 'AI for healthcare',
+    line: 'A dermatology workspace where agents analyse skin lesions and draft the clinical report, and the practitioner stays in charge.',
+    award: 'Third place · HackNUthon 6.0, March 2025',
+    image: '/images/shushrutai.webp',
+    host: 'shushrutai.vercel.app',
+    live: 'https://shushrutai.vercel.app/',
+    repo: `${GH}/ShushrutAI`,
+    tech: ['React', 'Express', 'FastAPI', 'Gemini 2.0', 'PyTorch', 'Firebase'],
+    flow: ['Lesion image', 'Vision analysis', 'Agent review', 'Draft report', 'Practitioner'],
+    problem: 'Dermatologists repeat the same documentation for every case, while useful context sits buried in past patient records.',
+    approach: 'A multi-agent pipeline on Gemini 2.0 handles analysis and reporting. Each role is narrow and its output structured, so a practitioner can review it quickly.',
     features: [
-      "Multi-agent AI pipeline on Gemini 2.0 for skin-lesion analysis",
-      "Automated clinical report generation",
-      "Secure practitioner dashboard with real-time diagnosis previews",
-      "Context-aware medical chatbot surfacing insights from past cases",
+      'Multi-agent skin-lesion analysis',
+      'Automated clinical report drafts',
+      'A secure dashboard for patients and diagnosis previews',
+      'A medical chatbot that draws on historical cases',
     ],
-    challenges:
-      "Keeping LLM output clinically safe and structured. Solved with role-scoped agents and practitioner-in-the-loop review before any report is finalized.",
-    scalability:
-      "Stateless agents behind FastAPI; Firebase for real-time sync; analysis jobs decoupled so each agent role can scale independently.",
-    future: ["EHR integration", "On-device privacy mode", "Expanded lesion taxonomy"],
-    metrics: [
-      { label: "AI agents", value: "Multi" },
-      { label: "Model", value: "Gemini 2.0" },
-      { label: "HackNUthon", value: "3rd" },
-    ],
-    links: { github: "https://github.com/vanshtandel", demo: "" }, // ✏️ repo/demo
   },
   {
-    id: "docling",
-    name: "DocLing AI",
-    tag: "Document Intelligence",
-    accent: "#6c63ff",
-    summary:
-      "A multi-agent system that converts raw DOCX manuscripts into publication-ready papers across APA, IEEE, Vancouver, MLA, and Chicago — with automatic LaTeX generation.",
-    architecture: ["DOCX", "OpenXML Parse", "Structure Detection", "Citation Normalize", "Format Rules", "LaTeX Paper"],
-    tech: ["Python", "LLMs", "NLP", "LaTeX", "MERN", "Regex"],
+    slug: 'powermitra',
+    name: 'PowerMitra',
+    kind: 'Predictive maintenance',
+    line: 'Smart meters fail quietly. PowerMitra reads their telemetry, flags the ones heading for trouble, and tells a crew where to go first.',
+    award: 'Top 5 · INSTINCT Hackathon, March 2026',
+    image: '/images/powermitra.webp',
+    host: 'powermitra.vercel.app',
+    live: 'https://powermitra.vercel.app',
+    repo: `${GH}/Instinct`,
+    tech: ['Python', 'React', 'MongoDB', 'Gemini', 'Agno MCP'],
+    flow: ['Meter telemetry', 'Anomaly detection', 'Health score', 'Root-cause agent', 'Crew dispatch'],
+    problem: 'Loose terminals, harmonic distortion and arcing relays damage smart meters long before anyone notices. The data that would reveal it is already being collected, mostly for billing.',
+    approach: 'Predictive logic looks for the signatures of common faults in voltage, current and temperature data, with no extra hardware sensors. A digital-twin simulator produces failure modes on demand so the logic can be tested.',
     features: [
-      "6-agent pipeline: parse → detect → normalize → transform → validate → render",
-      "Hybrid heuristic + LLM structure detection over OpenXML",
-      "Citation normalization across 5 academic formats",
-      "Rule-based formatting with automatic LaTeX output",
+      'Thermal, harmonic and relay-life monitoring for each meter',
+      'A health index calculated from internal telemetry',
+      'A simulator for loose screws, surges and welding-machine loads',
+      'An AI agent that explains the likely cause and suggests maintenance',
     ],
-    challenges:
-      "Real manuscripts are messy and inconsistent. Solved with a hybrid heuristic + LLM detector and a rule engine that validates compliance per format category.",
-    scalability:
-      "Each agent is an isolated stage in the pipeline, so formats and rules can be added without touching the others; parsing runs async per document.",
-    future: ["More citation styles", "Web upload UI", "Batch processing"],
-    metrics: [
-      { label: "Agents", value: "6" },
-      { label: "Formats", value: "5" },
-      { label: "Hackamined", value: "Runner-Up" },
-    ],
-    links: { github: "https://github.com/vanshtandel", demo: "" }, // ✏️ repo/demo
   },
   {
-    id: "finagent",
-    name: "FinAgent",
-    tag: "Autonomous Finance",
-    accent: "#00ff9c",
-    summary:
-      "An agentic AI platform that automates financial workflows — payments, transfers, investments — with LLM intent detection and human-in-the-loop security.",
-    architecture: ["User Intent", "LLM Detection", "Decision Orchestration", "Human-in-Loop", "WebSocket Txn", "Live Update"],
-    tech: ["FastAPI", "MERN", "LLMs", "WebSockets", "MongoDB"],
+    slug: 'docling-ai',
+    name: 'DocLing AI',
+    kind: 'Document intelligence',
+    line: 'A raw DOCX manuscript goes in. A paper formatted for APA, IEEE, Vancouver, MLA or Chicago comes out, with LaTeX source.',
+    award: 'Runner-Up · Hackamined 2026, Paperpal Track',
+    repo: `${GH}/Hack-NU-26`,
+    tech: ['Python', 'FastAPI', 'React', 'Groq', 'Agno', 'LaTeX'],
+    flow: ['Ingest', 'Interpret rules', 'Detect structure', 'Check citations', 'Transform', 'Validate'],
+    problem: 'Researchers lose hours reformatting finished work for each journal. Real manuscripts are inconsistent, so a simple template swap breaks on the first odd heading.',
+    approach: 'Six agents run in sequence and most of them are deterministic. The LLM is reserved for ambiguity: paragraphs the heuristics cannot label, and custom guidelines written in prose.',
     features: [
-      "Agentic automation of payments, transfers, and investment ops",
-      "LLM-based intent detection + decision orchestration",
-      "Human-in-the-loop security controls on sensitive actions",
-      "Real-time transaction handling over WebSockets",
+      'Ten-pass structure detection mixing heuristics with an LLM fallback',
+      'Citation parsing and consistency checks across five styles',
+      'A compliance score from 0 to 100 over eight weighted categories',
+      'Section-by-section LaTeX generation and a conversational DOCX editor',
     ],
-    challenges:
-      "Autonomy vs. safety in a financial context. Solved with confirmation gates on high-risk actions and a human-in-the-loop checkpoint before execution.",
-    scalability:
-      "Event-driven core with FastAPI + MongoDB; WebSocket layer for instant updates; agents orchestrated so new workflows plug in cleanly.",
-    future: ["Broker integrations", "Portfolio simulation", "Audit trail dashboard"],
-    metrics: [
-      { label: "Realtime", value: "WebSocket" },
-      { label: "Backend", value: "FastAPI" },
-      { label: "IIT-B TechFest", value: "Top 25" },
-    ],
-    links: { github: "https://github.com/vanshtandel", demo: "" }, // ✏️ repo/demo
   },
   {
-    id: "innomate",
-    name: "InnoMate",
-    tag: "Team + Idea Platform",
-    accent: "#00e5ff",
-    summary:
-      "A collaboration platform for idea sharing, team formation, and project building — with secure auth, role-based access, and personalized feeds.",
-    architecture: ["Profile", "Idea Board", "Team Formation", "Collaboration", "Showcase"],
-    tech: ["MERN", "JWT", "MongoDB", "REST API", "Zustand"],
+    slug: 'finagent',
+    name: 'FinAgent',
+    kind: 'Agentic finance',
+    badge: 'TOP 25',
+    line: 'Say what you want done with your money. An agent works out the steps, then waits for your approval before anything sensitive.',
+    award: 'Top 25 nationwide · IIT Bombay TechFest, December 2025',
+    repo: `${GH}/IIT-B-FinAgent`,
+    tech: ['FastAPI', 'React', 'Node.js', 'MongoDB', 'LLMs', 'WebSockets'],
+    flow: ['User intent', 'LLM detection', 'Orchestration', 'Human approval', 'Live update'],
+    problem: 'Payments, transfers and investments mean the same clicks across different screens. Automating them is only useful if the automation can be trusted.',
+    approach: 'An LLM detects intent and plans the work. Human-in-the-loop controls guard the risky steps, and WebSockets keep the interface in step with what the agent is doing.',
     features: [
-      "Idea sharing, team formation, and project collaboration",
-      "JWT authentication with role-based access control",
-      "Personalized feeds per user",
-      "Scalable REST APIs with modular Zustand state management",
+      'Agentic payments, transfers and investment operations',
+      'Intent detection and decision orchestration',
+      'Human-in-the-loop security controls',
+      'Real-time transaction updates over WebSockets',
     ],
-    challenges:
-      "Keeping the frontend modular as features grew. Solved with a clean REST API contract and Zustand slices instead of prop-drilling.",
-    scalability:
-      "Stateless REST services over MongoDB; role-based access keeps authorization centralized; feed generation isolated for future caching.",
-    future: ["Mentor matching", "Recruiter view", "GitHub integration"],
-    metrics: [
-      { label: "Auth", value: "JWT" },
-      { label: "Stack", value: "MERN" },
-      { label: "State", value: "Zustand" },
+  },
+  {
+    slug: 'innomate',
+    name: 'InnoMate',
+    kind: 'Team collaboration',
+    line: 'Post a project idea, let people ask to join, and run the team from a private dashboard with real-time chat.',
+    repo: `${GH}/InnoMate`,
+    tech: ['React', 'Express', 'MongoDB', 'Socket.IO', 'JWT', 'Zustand'],
+    flow: ['Post an idea', 'Join requests', 'Form a team', 'Private dashboard', 'Live chat'],
+    problem: 'Good student projects stall because the person with the idea and the people who could build it never meet.',
+    approach: 'Ideas are the front door. Behind them are join requests, roles and a private team space, built on modular REST APIs and small Zustand stores.',
+    features: [
+      'Idea sharing, join requests and team formation',
+      'Secure sign-in with role-based access',
+      'Personalised feeds',
+      'Real-time team chat over Socket.IO',
     ],
-    links: { github: "https://github.com/vanshtandel", demo: "" }, // ✏️ repo/demo
   },
-];
+]
 
-/* ---------------- DEVOPS LAB ---------------- */
-export const pipeline = [
-  { stage: "Developer", detail: "Commit + push", icon: "code" },
-  { stage: "GitHub", detail: "PR + review", icon: "git" },
-  { stage: "CI/CD", detail: "Build + lint + test", icon: "workflow" },
-  { stage: "Docker", detail: "Containerize", icon: "box" },
-  { stage: "Testing", detail: "Unit + integration", icon: "flask" },
-  { stage: "Deployment", detail: "Ship the image", icon: "rocket" },
-  { stage: "Production", detail: "Monitor + iterate", icon: "activity" },
-];
+export const approach = [
+  {
+    area: 'AI & AGENTS', title: 'Use the model where it matters.',
+    text: 'I break an AI problem into roles, let ordinary code do the predictable parts, and keep a person in the loop when the result has consequences.',
+    skills: 'Python · FastAPI · Gemini · Agno · NLP · Machine learning',
+    steps: ['Find the real ambiguity', 'Split it into roles', 'Verify every output'],
+    link: { href: '/work/docling-ai', text: 'Follow a pipeline' },
+  },
+  {
+    area: 'FULL-STACK ENGINEERING', title: 'Own it end to end.',
+    text: 'From the schema to the last hover state. I like knowing how a request travels and where it could fail along the way.',
+    skills: 'React · Node.js · Express · MongoDB · Socket.IO · SQL',
+    steps: ['Model the data', 'Agree on the API', 'Refine the interface'],
+    link: { href: '/work/innomate', text: 'Follow a product' },
+  },
+  {
+    area: 'FOUNDATIONS & TOOLING', title: 'Keep the basics sharp.',
+    text: 'Data structures, operating systems, object-oriented design. Frameworks change, and these keep paying off.',
+    skills: 'C++ · Java · DSA · OS · Linux · Shell · Git · Docker',
+    steps: ['Understand the constraint', 'Pick the simple structure', 'Automate the repeat work'],
+    link: { href: socials.leetcode, text: 'See my problem solving' },
+  },
+]
 
-/* Honest to the résumé — tools actually used. */
-export const devopsStack = [
-  "Docker", "Linux", "Git", "GitHub", "Bash / Shell",
-  "AWS", "CI/CD", "Postman", "MongoDB", "REST APIs",
-];
+export const results = [
+  { value: 'Top 5', title: 'INSTINCT Hackathon', text: 'AI-based predictive maintenance for smart meters. March 2026.' },
+  { value: 'Top 25', title: 'IIT Bombay TechFest', text: 'Nationwide, in the Financial Agent Hackathon. December 2025.' },
+]
 
-/* ---------------- SKILL LAB ---------------- */
-export const skills = [
-  {
-    name: "React",
-    kind: "Frontend",
-    color: "#00e5ff",
-    blurb: "Component trees, hooks, and buttery UIs. My default canvas.",
-    concepts: ["Hooks", "State mgmt", "Zustand", "Responsive UI"],
-    projects: ["ShushrutAI", "InnoMate"],
-  },
-  {
-    name: "Node.js",
-    kind: "Backend",
-    color: "#00ff9c",
-    blurb: "Express APIs, real-time services, and the glue between systems.",
-    concepts: ["Express", "REST", "Socket.IO", "JWT Auth"],
-    projects: ["FinAgent", "InnoMate"],
-  },
-  {
-    name: "Python",
-    kind: "AI / ML",
-    color: "#6c63ff",
-    blurb: "Where the agents and models live. FastAPI + LLM pipelines.",
-    concepts: ["FastAPI", "LLMs", "NLP", "Multi-agent"],
-    projects: ["ShushrutAI", "DocLing AI", "FinAgent"],
-  },
-  {
-    name: "MongoDB",
-    kind: "Database",
-    color: "#00ff9c",
-    blurb: "Flexible document core for fast-moving product schemas.",
-    concepts: ["Schemas", "Aggregation", "Indexing"],
-    projects: ["FinAgent", "InnoMate"],
-  },
-  {
-    name: "Docker",
-    kind: "DevOps",
-    color: "#00e5ff",
-    blurb: "Reproducible everywhere. 'Works on my machine' — deleted.",
-    concepts: ["Images", "Compose", "Containers"],
-    projects: ["ShushrutAI", "FinAgent"],
-  },
-  {
-    name: "C++",
-    kind: "DSA / Systems",
-    color: "#6c63ff",
-    blurb: "Where I sharpen data structures, algorithms, and problem solving.",
-    concepts: ["DSA", "OOP", "STL", "Complexity"],
-    projects: ["Competitive Programming"],
-  },
-  {
-    name: "Git",
-    kind: "Workflow",
-    color: "#00e5ff",
-    blurb: "Branch, review, ship. History as a first-class artifact.",
-    concepts: ["Branching", "PRs", "GitHub", "Reviews"],
-    projects: ["All of them"],
-  },
-  {
-    name: "Linux",
-    kind: "Systems",
-    color: "#00ff9c",
-    blurb: "The terminal is home. Where automation actually runs.",
-    concepts: ["Shell", "Scripting", "Networking", "Perf"],
-    projects: ["DevOps Lab"],
-  },
-];
+export const milestones = [
+  { when: 'Mar 2025', bold: 'Third place, HackNUthon 6.0.', text: 'Led a multidisciplinary team in the Reve Soils Track at Nirma University with ShushrutAI.' },
+  { when: 'Dec 2025', bold: 'Top 25, IIT Bombay TechFest.', text: 'Selected nationwide for FinAgent.' },
+  { when: '2026', bold: 'Runner-Up and Top 5.', text: 'DocLing AI at Hackamined, then PowerMitra at INSTINCT.' },
+]
 
-/* ---------------- ACHIEVEMENTS ---------------- */
-export const achievements = [
-  { title: "HackNUthon 6.0", org: "Nirma University · Reve Soils Track · 3rd Place", year: "Mar 2025", kind: "trophy" },
-  { title: "Hackamined 2026", org: "Paperpal Track · Runner-Up (DocLing AI)", year: "2026", kind: "trophy" },
-  { title: "IIT Bombay TechFest", org: "Financial Agent Hackathon · Top 25 nationwide", year: "Dec 2025", kind: "star" },
-  { title: "INSTINCT Hackathon", org: "Top 5 · AI predictive maintenance for smart meters", year: "Mar 2026", kind: "star" },
-];
+/* The workbench: smaller public repositories */
+export const bench = [
+  { name: 'NASA Space Apps 2025', group: 'Web', meta: 'Data storytelling', text: 'Scroll-driven stories about wildfires, pollution and a changing planet.', image: '/images/nasa-space-apps.webp', href: 'https://nasa-space-app-2025-mu.vercel.app', cta: 'Open the live site' },
+  { name: 'ManuscriptOS', group: 'AI', meta: 'Agno · Groq · LaTeX', text: 'A writing workspace with formatting agents and a research assistant.', art: 'orbit', href: `${GH}/ManuscriptOS`, cta: 'View the source' },
+  { name: 'PDF Secure', group: 'Web', meta: 'React · Express · Firebase', text: 'Group PDF sharing with a watermarked, protected viewer.', image: '/images/pdf-secure.webp', href: 'https://pharmanesthub.vercel.app', cta: 'Open the live site' },
+  { name: 'Airbnb listing study', group: 'Web', meta: 'React · Express · Playwright', text: 'A practice rebuild of a listing page, photo tour and lightbox included.', image: '/images/airbnb-clone.webp', href: 'https://air-bnb-clone-client-three.vercel.app', cta: 'Open the live site' },
+  { name: 'Crypto, visualised', group: 'Systems', meta: 'Python · React', text: 'Interactive walkthroughs of hashing, RSA and elliptic curves.', art: 'ripple', href: `${GH}/Hashing-Digital-signature`, cta: 'View the source' },
+  { name: 'Realtime chat', group: 'Systems', meta: 'Socket.IO · MongoDB', text: 'Authenticated one-to-one messaging over WebSockets.', art: 'wave', href: `${GH}/chatapp`, cta: 'View the source' },
+]
 
-/* Certifications shown alongside achievements */
 export const certifications = [
-  "Full-Stack Web Dev — Angela Yu (Udemy)",
-  "Python Bootcamp — Angela Yu (Udemy)",
-  "Deep Learning & NLP — Krish Naik (in progress)",
-  "AWS Certified Cloud Practitioner (in progress)",
-  "Cybersecurity & Ethical Hacking — Rinex / Skill India",
-];
+  { name: 'Full-Stack Web Development', by: 'Dr. Angela Yu, Udemy' },
+  { name: 'The Python Bootcamp', by: 'Dr. Angela Yu, Udemy' },
+  { name: 'Cybersecurity & Ethical Hacking', by: 'Rinex with Skill India' },
+  { name: 'Deep Learning & NLP', by: 'Krish Naik, Udemy', status: 'IN PROGRESS' },
+  { name: 'AWS Cloud Practitioner', by: 'Amazon Web Services', status: 'IN PROGRESS' },
+]
 
-export const stats = [
-  { label: "Projects shipped", value: 5, suffix: "+" },
-  { label: "Hackathon finishes", value: 4, suffix: "" },
-  { label: "Current CGPA", value: 8.3, suffix: "", decimals: 1 },
-  { label: "Certifications", value: 5, suffix: "" },
-];
-
-/* ---------------- BOOT SEQUENCE LINES ---------------- */
-export const bootLines = [
-  "Initializing System...",
-  "Loading Engineering Workspace...",
-  "Loading AI Modules...",
-  "Loading Infrastructure...",
-  "Loading Projects...",
-  "Calibrating neon lighting...",
-  "Loading Complete.",
-];
+export const timeline = [
+  { when: '2023', title: 'First lines, first late nights.', text: 'Started a B.Tech in Computer Science and Engineering at Nirma University, Ahmedabad.' },
+  { when: '2025', title: 'Hackathons became the classroom.', text: 'Third place at HackNUthon with ShushrutAI, then a national Top 25 at IIT Bombay with FinAgent.' },
+  { when: '2026', title: 'From one agent to many.', text: 'Built DocLing AI and PowerMitra, and learned where an LLM belongs in a system.' },
+  { when: 'MAY 2027', title: 'Graduation, and what follows.', text: 'Looking for a team where I can build software people depend on.' },
+]
