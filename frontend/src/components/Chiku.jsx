@@ -9,6 +9,26 @@ const WELCOME = {
   text: 'Hi, I’m Chiku! I know my way around Vansh’s portfolio. What would you like to see?',
 }
 
+/* Rules first, then Gemini, then the offline answer if Gemini can't be reached. */
+async function answer(question, history, project, server) {
+  const local = ask(question, project)
+  if (local.final || !server.current) return local
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, project, history: history.slice(-6).map(({ from, text }) => ({ from, text })) }),
+      signal: AbortSignal.timeout(12000),
+    })
+    if (res.status === 503) server.current = false // no API key configured
+    if (!res.ok) return local
+    const reply = await res.json()
+    return reply.text ? reply : local
+  } catch {
+    return local
+  }
+}
+
 function Face() {
   return (
     <svg className="chiku-face" viewBox="0 0 48 48" aria-hidden="true">
@@ -28,12 +48,11 @@ export default function Chiku() {
   const [draft, setDraft] = useState('')
   const [typing, setTyping] = useState(false)
   const project = useRef(null)
-  const timer = useRef(0)
+  const server = useRef(true)
   const button = useRef(null)
   const input = useRef(null)
   const log = useRef(null)
 
-  useEffect(() => () => clearTimeout(timer.current), [])
   useEffect(() => {
     if (!open) return
     /* On touch screens, focusing would pop the keyboard over the welcome message. */
@@ -54,18 +73,17 @@ export default function Chiku() {
     box.scrollTop = Math.min(box.scrollHeight, last.offsetTop - box.offsetTop - 80)
   }, [messages, typing, open])
 
-  const send = (question) => {
+  const send = async (question) => {
     const text = question.trim()
     if (!text || typing) return
     setDraft('')
     setMessages((m) => [...m, { from: 'user', text }])
     setTyping(true)
-    timer.current = setTimeout(() => {
-      const reply = ask(text, project.current)
-      project.current = reply.project ?? null
-      setMessages((m) => [...m, { from: 'chiku', ...reply }])
-      setTyping(false)
-    }, motion ? 550 : 0)
+    const pause = new Promise((done) => setTimeout(done, motion ? 550 : 0))
+    const [reply] = await Promise.all([answer(text, messages.slice(1), project.current, server), pause])
+    project.current = reply.project ?? null
+    setMessages((m) => [...m, { from: 'chiku', ...reply }])
+    setTyping(false)
   }
   const follow = (href) => {
     if (href.startsWith('/') && window.innerWidth <= 600) setOpen(false)
@@ -100,6 +118,7 @@ export default function Chiku() {
             <input ref={input} value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={300} placeholder="Ask about projects, skills…" aria-label="Your question" autoComplete="off" />
             <button aria-label="Send" disabled={!draft.trim() || typing}><ArrowUp size={18} /></button>
           </form>
+          <p className="chiku-note">Questions may be sent to Google Gemini, which can make mistakes. Please don’t share private details.</p>
         </section>
       )}
       <button ref={button} className="chiku-button" aria-label={open ? 'Close Chiku' : 'Chat with Chiku'} aria-expanded={open} aria-controls="chiku" onClick={() => setOpen(!open)}>

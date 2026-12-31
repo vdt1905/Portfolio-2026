@@ -384,6 +384,8 @@ a:hover > .round-arrow { background: var(--cream); color: #090909; transform: ro
 .chiku-log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.6; scrollbar-width: thin; scrollbar-color: #444 transparent; }
 .chiku-msg { max-width: 90%; padding: 11px 15px; border-radius: 4px 16px 16px; background: #1c1c1c; overflow-wrap: anywhere; }
 .chiku-msg.is-user { align-self: flex-end; border-radius: 16px 16px 4px; background: #e2e2e2; color: #111; }
+.chiku-msg > p { white-space: pre-line; }
+.chiku-note { padding: 0 18px 12px; color: #8f8f8f; font-size: 11px; line-height: 1.4; text-align: center; }
 .chiku-msg ul { margin-top: 8px; display: grid; gap: 6px; }
 .chiku-msg li { padding-left: 13px; border-left: 1px solid #666; color: #cfcfcf; }
 .chiku-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
@@ -396,7 +398,7 @@ a:hover > .round-arrow { background: var(--cream); color: #090909; transform: ro
 .chiku-ideas { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 16px 12px; }
 .chiku-ideas button { padding: 6px 12px; border: 1px dashed #ffffff40; border-radius: 20px; color: #c9c9c9; font-size: 12.5px; line-height: 1.4; }
 .chiku-ideas button:hover { border-color: var(--ink); color: var(--ink); }
-.chiku-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #ffffff1f; }
+.chiku-form { display: flex; gap: 8px; padding: 12px 12px 8px; border-top: 1px solid #ffffff1f; }
 .chiku-form input { flex: 1; min-width: 0; padding: 11px 15px; border: 1px solid #ffffff2e; border-radius: 24px; background: #171717; color: var(--ink); font: 16px var(--sans); }
 .chiku-form input:focus-visible { outline: 1px solid #bdbdbd; outline-offset: 0; }
 .chiku-form input::placeholder { color: #8f8f8f; font-size: 14px; }

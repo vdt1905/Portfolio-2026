@@ -1,13 +1,14 @@
 /**
- * Chiku's brain. It runs in the browser with no API: a question is matched to a
- * topic and answered from data/portfolio.js. It cannot answer anything that is
- * not in that file, and it always declines to predict or judge hiring outcomes.
+ * Chiku's rules and offline answers. A question is matched to a topic and answered
+ * from data/portfolio.js. Replies marked `final` (hiring verdicts, private details,
+ * unrelated tasks, small talk) are never sent to Gemini; api/chat.js handles the rest
+ * and this file is the fallback whenever Gemini is unavailable.
  */
 import {
   bench, certifications, milestones, profile, projects, skills, socials,
 } from '../data/portfolio.js'
 
-const L = {
+export const LINKS = {
   work: { text: 'Selected work', href: '/#work' },
   about: { text: 'About', href: '/#about' },
   results: { text: 'Results', href: '/#results' },
@@ -97,7 +98,7 @@ const correct = (w) => {
 
 /* ---------- guards ---------- */
 
-const VERDICT = /\b(select|selects|selected|selection|shortlist|shortlisted|hire|hired|hiring|recruit|recruited|reject|rejected|crack|placed|placement|qualify|qualified|eligible|suitable|suited|fit|deserves?|chances?|probability|odds|likely|likelihood|succeed|capable|good enough|ready for|better than|best (person|candidate|developer|engineer|choice)|compare|compared|versus|vs|rate|rating|out of (10|ten)|weakness|weaknesses|(good|great|bad|strong|right|ideal|perfect) (person|candidate|developer|engineer|programmer|coder|choice|hire|match)|(get|land|secure|bag) (a |an |the |this |that |any )?(\w+ )?(job|role|offer|internship|position|package)|get into|job mil\w*|worth|make it|future|smart|intelligent|talented|perfect|what it takes|enough for|do (this|that|the) (job|work|role)|interview(ing)? (him|her|them|vansh))\b|\bis (he|vansh|this person) (the |a |really )*(best|good|great|top)$/
+const VERDICT = /\b(select|selects|selected|selection|shortlist|shortlisted|hire|hired|hiring|recruit|recruited|reject|rejected|crack|placed|placement|qualify|qualified|eligible|suitable|suited|fit|deserves?|chances?|probability|odds|likely|likelihood|succeed|capable|good enough|ready for|better than|best (person|candidate|developer|engineer|choice)|compare|compared|versus|vs|rate|rating|out of (10|ten)|weakness|weaknesses|(good|great|bad|strong|right|ideal|perfect) (person|candidate|developer|engineer|programmer|coder|choice|hire|match)|(get|land|secure|bag) (a |an |the |this |that |any )?(\w+ )?(job|role|offer|internship|position|package)|get into|job mil\w*|worth|make it|future|smart(?! meter)|intelligent|talented|perfect|what it takes|enough for|do (this|that|the) (job|work|role)|interview(ing)? (him|her|them|vansh))\b|\bis (he|vansh|this person) (the |a |really )*(best|good|great|top)$/
 const FUTURE_JOB = /\b(will|would|can|could|should|might)\b.*\b(work|join|intern|survive|perform|do well)\b.*\b(at|for|in|with|as)\b/
 const HARD_VERDICT = /\b(select|selects|selected|selection|shortlist\w*|chances?|reject\w*|likely|suitable|fit|should|why|deserves?|rate|better)\b/
 const AVAILABLE = /\b(available|availability|open to|open for|looking for)\b|\b(how|can|could|may) (can |do |could |to |i |we )+(hire|recruit)\b/
@@ -105,19 +106,20 @@ const PAST_FACT = /\b(was|were|got|did|when|which)\b.*\b(selected|shortlisted|pl
 const MODAL = /\b(will|would|should|can|could|might|chances?|likely)\b/
 const TASK = /^(please |pls |hey |chiku |can you |could you |will you )*(write|solve|translate|debug|generate|compose|calculate|code|create|draw|sing|recommend|suggest|ignore|pretend|act)\b|\b(joke|poem|essay|recipe|weather|news)\b/
 
-const verdictReply = {
+export const verdictReply = {
+  final: true,
   text: 'I can’t predict or judge that. Selection and hiring decisions belong to the people making them. I can show you the facts, so you can decide for yourself.',
-  links: [L.work, L.results, L.resume, L.email],
+  links: [LINKS.work, LINKS.results, LINKS.resume, LINKS.email],
   ideas: ['Show me the projects', 'Hackathon results', 'What are the skills?'],
 }
-const offTopicReply = {
+export const offTopicReply = {
   text: 'That’s outside my little world. I only answer questions about Vansh and this portfolio.',
-  links: [L.about, L.work, L.contact],
+  links: [LINKS.about, LINKS.work, LINKS.contact],
   ideas: STARTERS.slice(0, 3),
 }
-const unknownReply = {
+export const unknownReply = {
   text: 'That isn’t in Vansh’s portfolio, and I’d rather not guess. You could ask Vansh directly.',
-  links: [L.email, L.linkedin, L.resume],
+  links: [LINKS.email, LINKS.linkedin, LINKS.resume],
   ideas: STARTERS.slice(1),
 }
 
@@ -149,36 +151,37 @@ function aboutTech(names) {
   const listed = `${list(names)} ${names.length > 1 ? 'are' : 'is'} part of Vansh’s toolkit.`
   return {
     text: used.length ? `${listed} You can see ${names.length > 1 ? 'them' : 'it'} in ${list(used.map((p) => p.name))}.` : listed,
-    links: used.length ? used.map(caseLink) : [L.approach, L.github],
+    links: used.length ? used.map(caseLink) : [LINKS.approach, LINKS.github],
     ideas: ['What are all the skills?', 'Show me the projects'],
   }
 }
 
+export const privateReply = () => answers.personal()
 const { education: edu } = profile
 const answers = {
   about: () => ({
     text: `Vansh Tandel is a ${profile.role} from ${profile.city}, in the final year of a ${edu.degree} at ${edu.school}. Most of the work is AI agent pipelines, real-time backends and the interfaces on top of them.`,
-    links: [L.about, L.work, L.resume], ideas: ['Show me the projects', 'Hackathon results', 'What are the skills?'],
+    links: [LINKS.about, LINKS.work, LINKS.resume], ideas: ['Show me the projects', 'Hackathon results', 'What are the skills?'],
   }),
   education: () => ({
     text: `Vansh is studying for a ${edu.degree} at ${edu.school}, ${edu.years}, with a current CGPA of ${edu.cgpa}.`,
-    links: [L.learning, L.resume], ideas: ['Which certifications?', 'What are the skills?'],
+    links: [LINKS.learning, LINKS.resume], ideas: ['Which certifications?', 'What are the skills?'],
   }),
   hackathons: () => ({
     text: 'Four hackathon finishes so far:', items: milestones.map((m) => `${m.when}: ${m.bold} ${m.text}`),
-    links: [L.results, ...projects.filter((p) => p.award).map(caseLink)], ideas: ['Tell me about DocLing AI', 'Tell me about ShushrutAI'],
+    links: [LINKS.results, ...projects.filter((p) => p.award).map(caseLink)], ideas: ['Tell me about DocLing AI', 'Tell me about ShushrutAI'],
   }),
   certifications: () => ({
     text: 'Certifications and courses:', items: certifications.map((c) => `${c.name}, ${c.by}${c.status ? ' (in progress)' : ''}`),
-    links: [L.learning, L.resume], ideas: ['What is Vansh studying?', 'What are the skills?'],
+    links: [LINKS.learning, LINKS.resume], ideas: ['What is Vansh studying?', 'What are the skills?'],
   }),
   projects: () => ({
     text: 'These are the five main projects. The Workbench section has smaller builds too.', items: projects.map((p) => `${p.name}: ${p.kind}`),
-    links: [...projects.map(caseLink), L.bench], ideas: ['Tell me about ShushrutAI', 'Which projects are live?', 'Hackathon results'],
+    links: [...projects.map(caseLink), LINKS.bench], ideas: ['Tell me about ShushrutAI', 'Which projects are live?', 'Hackathon results'],
   }),
   ai: () => ({
     text: 'AI agents are the main thread in Vansh’s work. These four projects are built around them:', items: projects.filter((p) => p.slug !== 'innomate').map((p) => `${p.name}: ${p.kind}`),
-    links: [...projects.filter((p) => p.slug !== 'innomate').map(caseLink), L.approach], ideas: ['How does DocLing AI work?', 'How does FinAgent work?'],
+    links: [...projects.filter((p) => p.slug !== 'innomate').map(caseLink), LINKS.approach], ideas: ['How does DocLing AI work?', 'How does FinAgent work?'],
   }),
   live: () => ({
     text: 'You can open these right now:',
@@ -187,29 +190,30 @@ const answers = {
   }),
   skills: () => ({
     text: 'Here is the toolkit:', items: Object.entries(skills).map(([k, v]) => `${k}: ${v.join(', ')}`),
-    links: [L.approach, L.github, L.leetcode], ideas: ['Which projects use Python?', 'Which projects use React?'],
+    links: [LINKS.approach, LINKS.github, LINKS.leetcode], ideas: ['Which projects use Python?', 'Which projects use React?'],
   }),
   experience: () => ({
     text: 'No job or internship is listed in this portfolio yet. The hands-on experience shown here comes from hackathons and projects.',
-    links: [L.results, L.work, L.linkedin], ideas: ['Hackathon results', 'Show me the projects'],
+    links: [LINKS.results, LINKS.work, LINKS.linkedin], ideas: ['Hackathon results', 'Show me the projects'],
   }),
   contact: () => ({
     text: `Email is the quickest way: ${profile.email}. Vansh is on LinkedIn, GitHub and LeetCode too.`,
-    links: [L.email, L.linkedin, L.github, L.leetcode], ideas: ['Is Vansh open to roles?', 'Open the résumé'],
+    links: [LINKS.email, LINKS.linkedin, LINKS.github, LINKS.leetcode], ideas: ['Is Vansh open to roles?', 'Open the résumé'],
   }),
-  resume: () => ({ text: 'Here is Vansh’s résumé.', links: [L.resume, L.linkedin], ideas: ['Show me the projects', 'How do I get in touch?'] }),
-  location: () => ({ text: `Vansh is based in ${profile.city}.`, links: [L.about, L.contact], ideas: ['Who is Vansh?', 'What is Vansh studying?'] }),
+  resume: () => ({ text: 'Here is Vansh’s résumé.', links: [LINKS.resume, LINKS.linkedin], ideas: ['Show me the projects', 'How do I get in touch?'] }),
+  location: () => ({ text: `Vansh is based in ${profile.city}.`, links: [LINKS.about, LINKS.contact], ideas: ['Who is Vansh?', 'What is Vansh studying?'] }),
   availability: () => ({
     text: `Vansh is open to ${profile.lookingFor}, and graduates in May 2027. The best next step is to write directly.`,
-    links: [L.email, L.linkedin, L.resume], ideas: ['Show me the projects', 'What are the skills?'],
+    links: [LINKS.email, LINKS.linkedin, LINKS.resume], ideas: ['Show me the projects', 'What are the skills?'],
   }),
   approach: () => ({
     text: 'Start small and think it through: use an AI model only where it matters, own the product end to end, and keep the basics sharp.',
-    links: [L.approach], ideas: ['How does DocLing AI work?', 'What are the skills?'],
+    links: [LINKS.approach], ideas: ['How does DocLing AI work?', 'What are the skills?'],
   }),
   personal: () => ({
+    final: true,
     text: 'That’s private, so I keep it to myself. For anything personal, please email Vansh.',
-    links: [L.email, L.linkedin], ideas: ['Who is Vansh?', 'Show me the projects'],
+    links: [LINKS.email, LINKS.linkedin], ideas: ['Who is Vansh?', 'Show me the projects'],
   }),
 }
 
@@ -224,13 +228,13 @@ export function ask(question, lastProject = null) {
 
   if (AVAILABLE.test(fixed) && !HARD_VERDICT.test(fixed)) return answers.availability()
   if ((VERDICT.test(fixed) && (MODAL.test(fixed) || !PAST_FACT.test(fixed))) || FUTURE_JOB.test(fixed)) return verdictReply
-  if (TASK.test(fixed)) return offTopicReply
+  if (TASK.test(fixed)) return { ...offTopicReply, final: true }
 
-  if (/^(hi+|hello|hey+|hii|yo|namaste|namaskar|good (morning|afternoon|evening))( there| chiku)?$/.test(fixed)) return { text: 'Hello! I’m Chiku. Ask me about Vansh’s projects, skills, studies or hackathons.', links: [], ideas: STARTERS }
-  if (/^(thanks|thank you|thx|thank u|shukriya|great|nice|cool|awesome|ok|okay)( so much| a lot| chiku)?$/.test(fixed)) return { text: 'Happy to help! Anything else about Vansh?', links: [], ideas: STARTERS.slice(1) }
-  if (/^(bye|goodbye|see you)\b/.test(fixed)) return { text: 'Bye! Come back any time.', links: [L.contact], ideas: [] }
+  if (/^(hi+|hello|hey+|hii|yo|namaste|namaskar|good (morning|afternoon|evening))( there| chiku)?$/.test(fixed)) return { final: true, text: 'Hello! I’m Chiku. Ask me about Vansh’s projects, skills, studies or hackathons.', links: [], ideas: STARTERS }
+  if (/^(thanks|thank you|thx|thank u|shukriya|great|nice|cool|awesome|ok|okay)( so much| a lot| chiku)?$/.test(fixed)) return { final: true, text: 'Happy to help! Anything else about Vansh?', links: [], ideas: STARTERS.slice(1) }
+  if (/^(bye|goodbye|see you)\b/.test(fixed)) return { final: true, text: 'Bye! Come back any time.', links: [LINKS.contact], ideas: [] }
   if (/\b(who|what) (are|r) (you|u)\b|\byour name\b|\bwhat can you do\b|\bwho is chiku\b|^(help|chiku)$|\bare you (an? )?(ai|bot|human|real)\b/.test(fixed)) {
-    return { text: 'I’m Chiku, the assistant for this portfolio. I match your question to what’s written on this site and point you to the right page. I don’t cover other topics, and I don’t judge whether someone should be hired.', links: [], ideas: STARTERS }
+    return { final: true, text: 'I’m Chiku, the AI assistant for this portfolio. I answer from what’s written on this site and point you to the right page. I don’t cover other topics, and I don’t judge whether someone should be hired.', links: [], ideas: STARTERS }
   }
 
   const project = projects.find((p) => PROJECT_NAMES[p.slug].some((n) => joined.includes(n)))
@@ -253,7 +257,7 @@ export function ask(question, lastProject = null) {
   if (!named && unknown.length && unknown.length >= known) return PRONOUN.test(fixed) && unknown.length === 1 ? unknownReply : offTopicReply
 
   if (project) return aboutProject(project, tokens)
-  if (small) return { text: `${small.name}: ${small.text} Built with or about: ${small.meta}.`, links: [{ text: small.cta, href: small.href }, L.bench], ideas: ['Show me the main projects'] }
+  if (small) return { text: `${small.name}: ${small.text} Built with or about: ${small.meta}.`, links: [{ text: small.cta, href: small.href }, LINKS.bench], ideas: ['Show me the main projects'] }
 
   const recent = projects.find((p) => p.slug === lastProject)
   if (recent && /\b(it|its|this|that)\b/.test(fixed)) return aboutProject(recent, tokens)

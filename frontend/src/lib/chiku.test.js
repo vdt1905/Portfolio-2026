@@ -33,6 +33,7 @@ const cases = {
   'is built with': ['ShushrutAI tech stack', 'what stack did fin agent use'],
   'dermatology workspace': ['Tell me about ShushrutAI', 'shushrut ai'],
   'The flow, step by step': ['How does DocLing AI work?'],
+  'relay-life monitoring': ['which smart meters does powermitra watch'],
   'Top 5': ['what happened at INSTINCT hackathon', 'did powermitra win an award'],
   'is live, and the code': ['shushrutai live link', 'powermitra demo'],
   'main thread': ['does he have experience with AI', 'ai projects'],
@@ -49,3 +50,7 @@ for (const [expected, questions] of Object.entries(cases)) {
   }
 }
 test('follow-ups use the last project', () => assert.match(ask('what tech does it use', 'finagent').text, /^FinAgent is built with/))
+test('only rule-based replies are final', () => {
+  for (const q of ['Will he be selected?', 'how old is he', 'write python code', 'hi']) assert.equal(ask(q).final, true, q)
+  for (const q of ['Show me the projects', 'who is the president of India', 'Tell me about FinAgent']) assert.ok(!ask(q).final, q)
+})
