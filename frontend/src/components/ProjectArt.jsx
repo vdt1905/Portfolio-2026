@@ -12,7 +12,7 @@ export default function ProjectArt({ project, priority = false }) {
         <ArrowUpRight size={11} />
       </div>
       {image
-        ? <img src={image} alt={`${name} interface`} width="1440" height="810" loading={priority ? 'eager' : 'lazy'} />
+        ? <div className="shot"><img src={image} alt={`${name} interface`} width="1440" height="810" loading={priority ? 'eager' : 'lazy'} /></div>
         : (
           <div className="flow">
             <p className="flow-name">{name}</p>

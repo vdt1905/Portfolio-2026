@@ -5,8 +5,7 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 60px; background: var(--bg); }
-html[data-motion='off'] { scroll-behavior: auto; }
+html { scroll-padding-top: 60px; background: var(--bg); }
 html[data-motion='off'] *, html[data-motion='off'] *::before, html[data-motion='off'] *::after { animation: none !important; transition: none !important; }
 body { margin: 0; color: var(--ink); font: 15px/1.75 var(--sans); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4, p, ol, ul { margin: 0; padding: 0; font-weight: 400; }
@@ -36,7 +35,7 @@ strong { font-weight: 600; color: var(--ink); }
 .signal-size { opacity: 0; }
 .signal-live { position: absolute; inset: 0; overflow: hidden; }
 
-.reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal { opacity: 0; transform: translateY(48px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--order, 0) * .12s); }
 .reveal.is-in, html[data-motion='off'] .reveal { opacity: 1; transform: none; }
 
 .text-link { display: inline-flex; align-items: center; gap: 18px; padding-bottom: 6px; border-bottom: 1px solid #848484; font-size: 13px; font-weight: 500; line-height: 1.5; transition: color .25s, border-color .25s; }
@@ -47,6 +46,20 @@ strong { font-weight: 600; color: var(--ink); }
 .pill-link:hover { background: var(--cream); color: #090909; border-color: var(--cream); }
 .round-arrow { position: absolute; right: 22px; bottom: 22px; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #e4e4e466; border-radius: 50%; background: #0a0a0ae0; transition: background .25s, color .25s, transform .4s var(--ease); }
 a:hover > .round-arrow { background: var(--cream); color: #090909; transform: rotate(45deg); }
+
+/* headings: masked lines. Padding keeps descenders and italics inside the mask. */
+.line { display: block; overflow: hidden; padding: .04em .1em .2em; margin: -.04em -.1em -.2em; }
+.line > span { display: block; transform: translateY(125%); transition: transform 1.15s var(--ease); transition-delay: calc(var(--order) * .13s + .08s); }
+.lines.is-in .line > span, html[data-motion='off'] .line > span { transform: none; }
+
+/* cards: the artwork opens from the bottom while its image settles to full size with the scroll */
+.card .work-art, .card .bench-screen { clip-path: inset(100% 0 0); transition: clip-path 1.2s var(--ease); transition-delay: calc(var(--order, 0) * .12s); }
+.card.is-in .work-art, .card.is-in .bench-screen, html[data-motion='off'] .card .work-art, html[data-motion='off'] .card .bench-screen { clip-path: inset(0); }
+.shot { overflow: hidden; }
+@supports (animation-timeline: view()) {
+  .work-art .shot img, .bench-screen img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+}
+@keyframes settle { from { scale: 1.18; } to { scale: 1; } }
 
 /* navigation */
 .scroll-progress { position: fixed; z-index: 40; inset: 0 0 auto; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
@@ -207,8 +220,6 @@ a:hover > .round-arrow { background: var(--cream); color: #090909; transform: ro
 .bench-controls button:hover { border-color: var(--accent); }
 .bench-controls button[aria-pressed='true'] { background: var(--cream); color: #131313; }
 .bench-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 26px; }
-.bench-card { animation: fade .6s var(--ease); }
-@keyframes fade { from { opacity: 0; transform: translateY(14px); } }
 .bench-screen { position: relative; display: block; aspect-ratio: 16 / 9; margin-bottom: 22px; overflow: hidden; border: 1px solid #45454580; background: radial-gradient(#79797926, #0e0e0e 70%); }
 .bench-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1) brightness(.8); transition: filter .5s, transform .65s var(--ease); }
 .bench-screen:hover img { filter: none; transform: scale(1.035); }

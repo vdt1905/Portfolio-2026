@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { scrollTo } from './scroll'
 
 export const MotionContext = createContext({ motion: true, toggle: () => {} })
 export const useMotion = () => useContext(MotionContext)
@@ -46,8 +47,7 @@ export function useRoute() {
       setPath(window.location.pathname)
       requestAnimationFrame(() => requestAnimationFrame(() => {
         const target = window.location.hash && document.getElementById(window.location.hash.slice(1))
-        if (target) target.scrollIntoView()
-        else window.scrollTo({ top: 0, behavior: 'instant' })
+        scrollTo(target || 0, { immediate: true })
       }))
     }
     const pop = () => setPath(window.location.pathname)

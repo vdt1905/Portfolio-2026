@@ -2,11 +2,13 @@ import { useEffect } from 'react'
 import { Footer, MotionToggle, Navigation } from './components/Chrome'
 import { projects } from './data/portfolio'
 import { MotionContext, useMotionState, useRoute } from './lib/hooks'
+import { useSmoothScroll } from './lib/scroll'
 import CaseStudy, { NotFound } from './pages/CaseStudy'
 import Home from './pages/Home'
 
 export default function App() {
   const motion = useMotionState()
+  useSmoothScroll(motion.motion)
   const path = useRoute()
   const home = path === '/'
   const slug = path.match(/^\/work\/([^/]+)\/?$/)?.[1]

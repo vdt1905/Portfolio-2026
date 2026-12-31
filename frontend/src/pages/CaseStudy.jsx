@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { projects } from '../data/portfolio'
 import ProjectArt from '../components/ProjectArt'
-import { A, Reveal, SectionLabel, Signal, TextLink } from '../components/ui'
+import { A, Heading, Reveal, SectionLabel, Signal, TextLink } from '../components/ui'
 import { pad } from '../lib/format'
 
 export default function CaseStudy({ slug }) {
@@ -28,13 +28,13 @@ export default function CaseStudy({ slug }) {
       <section className="chapter">
         <SectionLabel note={p.name.toUpperCase()}>THE THINKING</SectionLabel>
         <div className="case-columns">
-          <Reveal><h2>The <em>problem</em></h2><p>{p.problem}</p></Reveal>
-          <Reveal><h2>The <em>approach</em></h2><p>{p.approach}</p></Reveal>
+          <Reveal><Heading>The <em>problem</em></Heading><p>{p.problem}</p></Reveal>
+          <Reveal><Heading>The <em>approach</em></Heading><p>{p.approach}</p></Reveal>
         </div>
       </section>
       <section className="chapter">
         <SectionLabel note={p.tech.join(' · ').toUpperCase()}>WHAT IT DOES</SectionLabel>
-        <ol className="case-features">{p.features.map((f, i) => <Reveal as="li" key={f}><span>{pad(i + 1)}</span>{f}</Reveal>)}</ol>
+        <ol className="case-features">{p.features.map((f, i) => <Reveal order={i} as="li" key={f}><span>{pad(i + 1)}</span>{f}</Reveal>)}</ol>
         {p.image && <ol className="case-flow" aria-label="System flow">{p.flow.map((s) => <li key={s}>{s}</li>)}</ol>}
       </section>
       <A className="case-next" href={`/work/${next.slug}`}><span className="eyebrow">NEXT PROJECT</span><span>{next.name}<ArrowUpRight size={34} /></span></A>

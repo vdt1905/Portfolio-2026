@@ -9,7 +9,7 @@ import { useMotion } from '../lib/hooks'
 import DotField from '../components/DotField'
 import ProjectArt from '../components/ProjectArt'
 import SignalExplorer from '../components/SignalExplorer'
-import { A, Reveal, SectionLabel, Signal, TextLink } from '../components/ui'
+import { A, Heading, Reveal, ScrollText, SectionLabel, Signal, TextLink } from '../components/ui'
 import { pad } from '../lib/format'
 
 function Hero() {
@@ -69,8 +69,8 @@ function About() {
       <div className="about-grid">
         <SignalExplorer />
         <Reveal className="about-copy">
-          <h2>Good software<br />feels obvious.<br /><em>Making it isn’t.</em></h2>
-          <p className="lead">I’m a final-year engineer who likes the hard middle part.</p>
+          <Heading>Good software<br />feels obvious.<br /><em>Making it isn’t.</em></Heading>
+          <ScrollText className="lead">I’m a final-year engineer who likes the hard middle part.</ScrollText>
           <p>I study Computer Science at Nirma University and spend most of my time on <strong>agent pipelines, real-time backends and the interfaces that make them usable.</strong> Four hackathons taught me to scope quickly. The projects since have taught me to finish.</p>
           <TextLink href={socials.resume}>Read my résumé</TextLink>
           <div className="notes"><span>SYSTEMS THINKER.</span><span>FAST LEARNER.</span><span>FINISHER.</span></div>
@@ -83,7 +83,7 @@ function About() {
 function WorkPiece({ project, number }) {
   const href = `/work/${project.slug}`
   return (
-    <Reveal as="article" className={`work-piece ${number === 1 ? 'is-lead' : ''}`}>
+    <Reveal as="article" order={number === 3 ? 1 : 0} className={`work-piece card ${number === 1 ? 'is-lead' : ''}`}>
       <A className="work-art" href={href} aria-label={`Read about ${project.name}`}>
         <ProjectArt project={project} />
         <span className="round-arrow"><ArrowUpRight size={19} /></span>
@@ -106,7 +106,7 @@ function Work() {
     <section id="work" className="chapter">
       <SectionLabel note="DESIGNED. ENGINEERED. DEMOED.">02 / SELECTED WORK</SectionLabel>
       <Reveal className="split-heading">
-        <h2>Less talk.<br /><em>More working software.</em></h2>
+        <Heading>Less talk.<br /><em>More working software.</em></Heading>
         <p>Skin scans that write their own report.<br />Meters that warn you early.<br />Papers that format themselves.</p>
       </Reveal>
       <div className="work-gallery">{projects.slice(0, 3).map((p, i) => <WorkPiece key={p.slug} project={p} number={i + 1} />)}</div>
@@ -133,7 +133,7 @@ function Approach() {
       <SectionLabel note="PROCESS OVER LUCK">03 / HOW I WORK</SectionLabel>
       <div className="approach-grid">
         <div>
-          <h2>Start small.<br /><em>Think it through.</em></h2>
+          <Heading>Start small.<br /><em>Think it through.</em></Heading>
           <p className="muted">Pick an area to see the steps behind it.</p>
           <div className="path" aria-live="polite">
             <span className="eyebrow accent"><Signal>{item.area}</Signal></span>
@@ -161,7 +161,7 @@ function Results() {
     <section id="results" className="chapter warm">
       <SectionLabel note="PRESSURE-TESTED">04 / RESULTS</SectionLabel>
       <Reveal className="split-heading">
-        <h2>A deadline is honest.<br /><em>So is a leaderboard.</em></h2>
+        <Heading>A deadline is honest.<br /><em>So is a leaderboard.</em></Heading>
         <p>Four events, four different problems,<br />and something working at the end of each.</p>
       </Reveal>
       <Reveal className="result-lead">
@@ -173,8 +173,8 @@ function Results() {
         </div>
       </Reveal>
       <div className="result-pair">
-        {results.map((r) => <Reveal key={r.title}><strong>{r.value}</strong><h3>{r.title}</h3><p>{r.text}</p></Reveal>)}
-        <Reveal className="principle"><span className="eyebrow">WHAT I TOOK FROM IT</span><p>Cut the scope.<br />Test the scary part first.<br /><em>Leave time to polish.</em></p></Reveal>
+        {results.map((r, i) => <Reveal order={i} key={r.title}><strong>{r.value}</strong><h3>{r.title}</h3><p>{r.text}</p></Reveal>)}
+        <Reveal order={2} className="principle"><span className="eyebrow">WHAT I TOOK FROM IT</span><p>Cut the scope.<br />Test the scary part first.<br /><em>Leave time to polish.</em></p></Reveal>
       </div>
       <Reveal className="story">
         <div>
@@ -196,7 +196,7 @@ function Bench() {
     <section id="bench" className="chapter">
       <SectionLabel note="EXPERIMENTS. STUDIES. SIDE ROADS.">05 / THE WORKBENCH</SectionLabel>
       <Reveal className="split-heading">
-        <h2>Smaller builds.<br /><em>Bigger lessons.</em></h2>
+        <Heading>Smaller builds.<br /><em>Bigger lessons.</em></Heading>
         <div><p>Not everything needs to be a product.<br />Some things I build just to find out<br />how they work.</p><TextLink href={socials.github}>Browse my GitHub</TextLink></div>
       </Reveal>
       <div className="bench-controls">
@@ -206,8 +206,8 @@ function Bench() {
         <span className="eyebrow" aria-live="polite">{pad(items.length)} BUILDS</span>
       </div>
       <div className="bench-grid">
-        {items.map((b) => (
-          <article key={b.name} className="bench-card">
+        {items.map((b, i) => (
+          <Reveal as="article" order={i % 3} key={b.name} className="bench-card card">
             <A href={b.href} className="bench-screen" tabIndex={-1} aria-hidden="true">
               {b.image ? <img src={b.image} alt="" width="1440" height="810" loading="lazy" /> : <DotField shape={b.art} />}
               <span className="round-arrow"><ArrowUpRight size={18} /></span>
@@ -217,7 +217,7 @@ function Bench() {
             <h3>{b.name}</h3>
             <p>{b.text}</p>
             <TextLink href={b.href}>{b.cta}</TextLink>
-          </article>
+          </Reveal>
         ))}
       </div>
       <Reveal className="social">
@@ -238,7 +238,7 @@ function Learning() {
         <DotField shape="wave" />
         <div>
           <span className="eyebrow">THE PART THAT NEVER SHIPS</span>
-          <h2>Stay a student.<br />Stay <em>useful.</em></h2>
+          <Heading>Stay a student.<br />Stay <em>useful.</em></Heading>
           <A className="pill-link" href={socials.resume}><Signal>Open my résumé</Signal><ArrowUpRight size={16} /></A>
         </div>
         <span className="eyebrow banner-note">NIRMA UNIVERSITY · 2023 – 2027</span>
@@ -262,7 +262,7 @@ function Journey() {
     <section className="chapter">
       <SectionLabel note="THE STORY SO FAR">INTERLUDE / IN PROGRESS</SectionLabel>
       <div className="journey-grid">
-        <Reveal><h2>One semester<br /><em>at a time.</em></h2></Reveal>
+        <Reveal><Heading>One semester<br /><em>at a time.</em></Heading></Reveal>
         <div className="timeline">{timeline.map((t) => <Reveal as="article" key={t.when}><span>{t.when}</span><h3>{t.title}</h3><p>{t.text}</p></Reveal>)}</div>
       </div>
     </section>
@@ -283,7 +283,7 @@ function Contact() {
       <SectionLabel note="YOUR MOVE">07 / WHAT’S NEXT</SectionLabel>
       <Reveal className="contact-inner">
         <span className="eyebrow"><i className="live-dot" />OPEN TO SDE, AI AND DEVOPS ROLES</span>
-        <h2>Got a hard problem?<br /><em>I’d like to hear it.</em></h2>
+        <Heading>Got a hard problem?<br /><em>I’d like to hear it.</em></Heading>
         <a className="contact-cta" href={`mailto:${profile.email}`}><Signal>Write to me</Signal><ArrowUpRight size={24} /></a>
         <button className="copy-email" onClick={copy}>{copied ? 'Copied to clipboard' : profile.email} {copied ? <Check size={14} /> : <Copy size={14} />}</button>
         <p>Internships, full-time roles, hackathon teams, or a good question.</p>

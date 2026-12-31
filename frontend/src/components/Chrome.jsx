@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ArrowUpRight, Menu, Pause, Play, X } from 'lucide-react'
 import { profile, socials } from '../data/portfolio'
 import { useMotion } from '../lib/hooks'
+import { scrollTo } from '../lib/scroll'
 import { A, Signal } from './ui'
 
 const LINKS = [['Work', 'work'], ['About', 'about'], ['Workbench', 'bench'], ['Learning', 'learning']]
@@ -68,7 +69,7 @@ export function Footer() {
         <div className="footer-links">
           {links.map(([name, href]) => <A key={name} href={href}>{name} <ArrowUpRight size={12} /></A>)}
         </div>
-        <button className="to-top" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0 })}><ArrowUp size={17} /></button>
+        <button className="to-top" aria-label="Back to top" onClick={() => scrollTo(0)}><ArrowUp size={17} /></button>
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} VANSH TANDEL</span>
