@@ -16,11 +16,11 @@ export default function SignalExplorer() {
       </div>
       <div className="explorer-options" role="group" aria-label="Explore how I work">
         {disciplines.map((d, i) => (
-          <button key={d.name} aria-pressed={i === active} onClick={() => setActive(i)}>{d.name}<span aria-hidden="true">↗</span></button>
+          <button key={d.name} aria-pressed={i === active} onClick={() => setActive(i)}>{d.name}</button>
         ))}
       </div>
       <div className="explorer-story" aria-live="polite">
-        <h3>{item.title}</h3>
+        <p className="explorer-title">{item.title}</p>
         <p>{item.text}</p>
         <TextLink href={item.link.href}>{item.link.text}</TextLink>
       </div>

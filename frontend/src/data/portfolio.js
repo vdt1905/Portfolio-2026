@@ -201,12 +201,12 @@ export const milestones = [
 
 /* The workbench: smaller public repositories */
 export const bench = [
-  { name: 'NASA Space Apps 2025', group: 'Web', meta: 'Data storytelling', text: 'Scroll-driven stories about wildfires, pollution and a changing planet.', image: '/images/nasa-space-apps.webp', href: 'https://nasa-space-app-2025-mu.vercel.app', cta: 'Open the live site' },
-  { name: 'ManuscriptOS', group: 'AI', meta: 'Agno · Groq · LaTeX', text: 'A writing workspace with formatting agents and a research assistant.', art: 'orbit', href: `${GH}/ManuscriptOS`, cta: 'View the source' },
-  { name: 'PDF Secure', group: 'Web', meta: 'React · Express · Firebase', text: 'Group PDF sharing with a watermarked, protected viewer.', image: '/images/pdf-secure.webp', href: 'https://pharmanesthub.vercel.app', cta: 'Open the live site' },
-  { name: 'Airbnb listing study', group: 'Web', meta: 'React · Express · Playwright', text: 'A practice rebuild of a listing page, photo tour and lightbox included.', image: '/images/airbnb-clone.webp', href: 'https://air-bnb-clone-client-three.vercel.app', cta: 'Open the live site' },
-  { name: 'Crypto, visualised', group: 'Systems', meta: 'Python · React', text: 'Interactive walkthroughs of hashing, RSA and elliptic curves.', art: 'ripple', href: `${GH}/Hashing-Digital-signature`, cta: 'View the source' },
-  { name: 'Realtime chat', group: 'Systems', meta: 'Socket.IO · MongoDB', text: 'Authenticated one-to-one messaging over WebSockets.', art: 'wave', href: `${GH}/chatapp`, cta: 'View the source' },
+  { name: 'NASA Space Apps 2025', group: 'Web', kind: 'Data storytelling', meta: 'Data storytelling', text: 'Scroll-driven stories about wildfires, pollution and a changing planet.', image: '/images/nasa-space-apps.webp', href: 'https://nasa-space-app-2025-mu.vercel.app', cta: 'Open the live site' },
+  { name: 'ManuscriptOS', group: 'AI', kind: 'Academic writing', meta: 'Agno · Groq · LaTeX', text: 'A writing workspace with formatting agents and a research assistant.', art: 'orbit', href: `${GH}/ManuscriptOS`, cta: 'View the source' },
+  { name: 'PDF Secure', group: 'Web', kind: 'Secure file sharing', meta: 'React · Express · Firebase', text: 'Group PDF sharing with a watermarked, protected viewer.', image: '/images/pdf-secure.webp', href: 'https://pharmanesthub.vercel.app', cta: 'Open the live site' },
+  { name: 'Airbnb listing study', group: 'Web', kind: 'Interface study', meta: 'React · Express · Playwright', text: 'A practice rebuild of a listing page, photo tour and lightbox included.', image: '/images/airbnb-clone.webp', href: 'https://air-bnb-clone-client-three.vercel.app', cta: 'Open the live site' },
+  { name: 'Crypto, visualised', group: 'Systems', kind: 'Cryptography', meta: 'Python · React', text: 'Interactive walkthroughs of hashing, RSA and elliptic curves.', art: 'ripple', href: `${GH}/Hashing-Digital-signature`, cta: 'View the source' },
+  { name: 'Realtime chat', group: 'Systems', kind: 'Messaging', meta: 'Socket.IO · MongoDB', text: 'Authenticated one-to-one messaging over WebSockets.', art: 'wave', href: `${GH}/chatapp`, cta: 'View the source' },
 ]
 
 export const certifications = [

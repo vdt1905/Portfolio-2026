@@ -40,18 +40,18 @@ function Hero() {
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-portrait" ref={portrait}><img src={profile.portrait} alt="Portrait of Vansh Tandel" width="1127" height="1396" fetchPriority="high" /></div>
       <PortraitDust portrait={portrait} />
-      <div className="hero-topline"><span><i className="live-dot" />ENGINEER. PROBLEM SOLVER. BUILDER.</span><span>BASED IN AHMEDABAD · OPEN TO ROLES</span></div>
+      <div className="hero-topline"><span><i className="live-dot" />Engineer. Problem solver. Builder.</span><span>Based in Ahmedabad · Open to roles</span></div>
       <div className="hero-side"><b>01 / NOW</b><i>+</i><span>FULL STACK<br />AI AGENTS<br />DEVOPS</span></div>
       <div className="hero-content">
         <span className="hero-kicker"><Signal>SOFTWARE THAT EARNS ITS PLACE</Signal></span>
         <h1><span className="line-mask"><span>{profile.first} <em>{profile.last}</em></span></span></h1>
         <p>I build full-stack products and AI agents<br /> that hold up outside the demo.</p>
         <div className="hero-actions">
-          <a className="pill-link" href="#work"><Signal>See what I’ve built</Signal><ArrowDown size={16} /></a>
+          <a className="pill-link" href="#work"><Signal>See what I’ve built</Signal></a>
           <TextLink href="#contact">Get in touch</TextLink>
         </div>
       </div>
-      <div className="hero-bottom"><a href="#about"><i />SCROLL TO EXPLORE <ArrowDown size={12} /></a><span>B.TECH CSE · CLASS OF 2027</span><span /></div>
+      <div className="hero-bottom"><a href="#about"><i aria-hidden="true" />Scroll <ArrowDown size={14} aria-hidden="true" /></a><span>B.TECH CSE · CLASS OF 2027</span><span /></div>
     </section>
   )
 }
@@ -60,7 +60,7 @@ function Proof() {
   return (
     <section className="proof" aria-label="Highlights">
       {proof.map((p) => <div key={p.text}><strong>{p.value}<span>{p.mark}</span></strong><p>{p.text}</p></div>)}
-      <a href="#results">THE RESULTS,<br />IN DETAIL.<ArrowUpRight size={16} /></a>
+      <a className="text-link" href="#results"><Signal>See the results</Signal><ArrowDown size={15} /></a>
     </section>
   )
 }
@@ -207,15 +207,16 @@ function Bench() {
   return (
     <section id="bench" className="chapter">
       <SectionLabel note="EXPERIMENTS. STUDIES. SIDE ROADS.">05 / THE WORKBENCH</SectionLabel>
-      <Reveal className="split-heading">
+      <Reveal className="split-heading is-stacked">
         <Heading>Smaller builds.<br /><em>Bigger lessons.</em></Heading>
-        <div><p>Not everything needs to be a product.<br />Some things I build just to find out<br />how they work.</p><TextLink href={socials.github}>Browse my GitHub</TextLink></div>
+        <p>Not everything needs to be a product. Some things I build just to find out how they work.</p>
       </Reveal>
       <div className="bench-controls">
         <div role="group" aria-label="Filter builds">
           {['All', 'AI', 'Web', 'Systems'].map((g) => <button key={g} aria-pressed={g === group} onClick={() => setGroup(g)}>{g === 'All' ? 'All builds' : g}</button>)}
         </div>
-        <span className="eyebrow" aria-live="polite">{pad(items.length)} BUILDS</span>
+        <span className="bench-count" aria-live="polite">{items.length} {items.length === 1 ? 'build' : 'builds'}</span>
+        <TextLink href={socials.github}>Browse my GitHub</TextLink>
       </div>
       <div className="bench-grid">
         {items.map((b, i) => (
@@ -225,7 +226,7 @@ function Bench() {
               <span className="round-arrow"><ArrowUpRight size={18} /></span>
               <span className="tag">{b.group}</span>
             </A>
-            <span className="eyebrow">{b.meta}</span>
+            <span className="eyebrow">{b.kind}</span>
             <h3>{b.name}</h3>
             <p>{b.text}</p>
             <TextLink href={b.href}>{b.cta}</TextLink>

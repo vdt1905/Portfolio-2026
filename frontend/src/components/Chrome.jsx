@@ -54,8 +54,8 @@ export function Navigation({ home }) {
 export function MotionToggle() {
   const { motion, toggle } = useMotion()
   return (
-    <button className="motion-toggle" aria-pressed={motion} onClick={toggle} aria-label="Animations">
-      {motion ? <Pause size={11} /> : <Play size={11} />}<span>MOTION {motion ? 'ON' : 'OFF'}</span>
+    <button className="motion-toggle" onClick={toggle}>
+      {motion ? <Pause size={12} /> : <Play size={12} />}<span>Motion {motion ? 'on' : 'off'}</span>
     </button>
   )
 }
