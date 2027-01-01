@@ -223,3 +223,10 @@ export const timeline = [
   { when: '2026', title: 'From one agent to many.', text: 'Built DocLing AI and PowerMitra, and learned where an LLM belongs in a system.' },
   { when: 'MAY 2027', title: 'Graduation, and what follows.', text: 'Looking for a team where I can build software people depend on.' },
 ]
+
+/* Virat Kohli, word for word from published interviews. Keep the source with each line. */
+export const quotes = {
+  work: { text: 'There is no substitute to hard work and discipline.', source: 'PTI interview, 2016', href: 'https://crictracker.com/there-is-no-substitute-to-hard-work-and-discipline-virat-kohli' },
+  belief: { text: 'In any situation, I believe I can do it.', source: 'Sky Sports, 2021', href: 'https://www.skysports.com/cricket/news/12344/12371430/kohli-i-have-to-believe-im-the-best' },
+  growth: { text: 'I always feel that there is a scope for improvement…', source: 'PTI interview, 2016', href: 'https://crictracker.com/there-is-no-substitute-to-hard-work-and-discipline-virat-kohli' },
+}

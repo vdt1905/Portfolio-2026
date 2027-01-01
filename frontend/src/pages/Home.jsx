@@ -3,10 +3,11 @@ import { ArrowDown, ArrowUpRight, Check, Copy, Minus, Plus } from 'lucide-react'
 import { SiGithub, SiLeetcode } from 'react-icons/si'
 import { FaLinkedin } from 'react-icons/fa6'
 import {
-  approach, bench, certifications, milestones, profile, projects, proof, results, socials, timeline,
+  approach, bench, certifications, milestones, profile, projects, proof, quotes, results, socials, timeline,
 } from '../data/portfolio'
 import { useMotion } from '../lib/hooks'
 import DotField from '../components/DotField'
+import PortraitDust from '../components/PortraitDust'
 import ProjectArt from '../components/ProjectArt'
 import SignalExplorer from '../components/SignalExplorer'
 import { A, Heading, Reveal, ScrollText, SectionLabel, Signal, TextLink } from '../components/ui'
@@ -15,6 +16,7 @@ import { pad } from '../lib/format'
 function Hero() {
   const { motion } = useMotion()
   const ref = useRef(null)
+  const portrait = useRef(null)
 
   useEffect(() => {
     if (!motion) return
@@ -36,7 +38,8 @@ function Hero() {
   return (
     <section className="hero" id="top" ref={ref}>
       <div className="hero-grid" aria-hidden="true" />
-      <div className="hero-portrait"><img src={profile.portrait} alt="Portrait of Vansh Tandel" width="1127" height="1396" fetchPriority="high" /></div>
+      <div className="hero-portrait" ref={portrait}><img src={profile.portrait} alt="Portrait of Vansh Tandel" width="1127" height="1396" fetchPriority="high" /></div>
+      <PortraitDust portrait={portrait} />
       <div className="hero-topline"><span><i className="live-dot" />ENGINEER. PROBLEM SOLVER. BUILDER.</span><span>BASED IN AHMEDABAD · OPEN TO ROLES</span></div>
       <div className="hero-side"><b>01 / NOW</b><i>+</i><span>FULL STACK<br />AI AGENTS<br />DEVOPS</span></div>
       <div className="hero-content">
@@ -120,6 +123,15 @@ function Work() {
         <TextLink href={socials.github}>Everything else on GitHub</TextLink>
       </Reveal>
     </section>
+  )
+}
+
+function Quote({ text, source, href }) {
+  return (
+    <figure className="quote">
+      <blockquote><ScrollText>{`“${text}”`}</ScrollText></blockquote>
+      <figcaption className="eyebrow">VIRAT KOHLI · <A href={href}>{source}</A></figcaption>
+    </figure>
   )
 }
 
@@ -293,5 +305,5 @@ function Contact() {
 }
 
 export default function Home() {
-  return <><Hero /><div className="solid"><Proof /><About /><Work /><Approach /><Results /><Bench /><Learning /><Journey /><Contact /></div></>
+  return <><Hero /><div className="solid"><Proof /><About /><Work /><Quote {...quotes.work} /><Approach /><Quote {...quotes.belief} /><Results /><Bench /><Learning /><Quote {...quotes.growth} /><Journey /><Contact /></div></>
 }
