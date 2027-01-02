@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useMotion } from '../lib/hooks'
 
-/* As the hero scrolls away, bubbles lift off the portrait, float apart and settle into a wave. */
+/* As the hero scrolls away, small dots lift off the portrait, float apart and settle into a wave. */
 const VERTEX = `
 attribute vec2 a_uv;
 attribute vec3 a_spot; // random delay, then row and column in the wave
@@ -9,7 +9,7 @@ attribute float a_light;
 uniform vec2 u_size;
 uniform vec4 u_face;
 uniform float u_scroll, u_shift, u_time, u_dpr;
-varying float v_alpha, v_big;
+varying float v_alpha;
 void main() {
   float p = smoothstep(a_spot.x * .24, a_spot.x * .24 + .46, u_scroll);
   vec2 face = u_face.xy + a_uv * u_face.zw + vec2(0., u_shift);
@@ -23,21 +23,20 @@ void main() {
   vec2 away = (a_uv - vec2(.5, .42)) * u_face.zw;
   float mid = p * (1. - p) * 4.;
   vec2 drift = away * .4 + vec2(sin(a_uv.y * 14. + u_time), cos(a_uv.x * 12. + u_time)) * 16.;
-  v_big = step(.94, fract(a_spot.x * 37.)); // a few large, hollow bubbles among the small ones
-  drift.y -= (30. + 70. * fract(a_spot.x * 91.)) * (1. + v_big);
+  drift.y -= 30. + 70. * fract(a_spot.x * 91.);
   vec2 pos = mix(face, sheet, p) + drift * mid;
 
   gl_Position = vec4(pos.x / u_size.x * 2. - 1., 1. - pos.y / u_size.y * 2., 0., 1.);
-  gl_PointSize = (1.8 + a_light * 1.2 + depth * p * 1.2 + v_big * p * (5. + 8. * fract(a_spot.x * 53.))) * u_dpr;
+  gl_PointSize = (1.5 + a_light * .7 + depth * p * .6) * u_dpr;
   float seen = smoothstep(0., .08, u_scroll) * (1. - smoothstep(.75, 1., u_scroll));
   v_alpha = seen * mix(.3 + a_light * .7, .14 + depth * .4, p);
 }`
 const FRAGMENT = `
 precision mediump float;
-varying float v_alpha, v_big;
+varying float v_alpha;
 void main() {
   float d = length(gl_PointCoord - .5);
-  float shape = mix(1., .18 + smoothstep(.26, .44, d), v_big) * (1. - smoothstep(.38, .5, d));
+  float shape = 1. - smoothstep(.38, .5, d);
   gl_FragColor = vec4(vec3(.93), 1.) * v_alpha * shape;
 }`
 
@@ -124,7 +123,7 @@ export default function PortraitDust({ portrait }) {
     }
     const load = () => {
       if (gone) return
-      const dots = sample(img, window.innerWidth < 700 ? 120 : 190)
+      const dots = sample(img, window.innerWidth < 700 ? 70 : 110)
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
       gl.bufferData(gl.ARRAY_BUFFER, dots, gl.STATIC_DRAW)
       for (const [name, size, offset] of [['a_uv', 2, 0], ['a_spot', 3, 8], ['a_light', 1, 20]]) {
